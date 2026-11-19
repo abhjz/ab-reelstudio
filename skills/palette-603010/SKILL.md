@@ -61,4 +61,5 @@ Reference page with sample posters and contrast tables: https://claude.ai/artifa
 - In reels the palette colors captions, hook cards, lower thirds, progress bars and graphics. It never recolors the user's own footage.
 - Captions sit over moving video: treat any caption pair below 4.5:1 as a fail and add a base-color plate or outline behind it. Check pairs with `python3 scripts/contrast.py "#FFFFFF" "#062C30"` or `--palette petrol-gaming` (path relative to this skill's folder).
 - Machine-readable data: `palettes.json` (slug, Arabic name, mood, base, support, accent).
+- Themes: when a `visual-themes` theme (GTA6 Sunset, Underwater Sunken City) is active it brings its own palette and replaces the book palette. Contrast checks still apply.
 - Series trick for reels: keep 60 and 30 fixed across a series and swap only the 10% accent per episode, so every video looks like the same channel.

@@ -1,6 +1,6 @@
 ---
 description: Make and schedule short videos from a topic, your own script, a podcast link/video file, or a folder of clips.
-argument-hint: <topic | link | --script text/file | --from file/folder | --quran surah[:from-to]> [--style name] [--count N] [--account label] [--voice own|tts|none] [--teaser] [--ai] [--no-checkpoint]
+argument-hint: <topic | link | --script text/file | --from file/folder | --quran surah[:from-to]> [--style name] [--theme gta6|underwater] [--count N] [--account label] [--voice own|tts|none] [--teaser] [--ai] [--no-checkpoint]
 ---
 
 Run the Ab ReelStudio pipeline for: $ARGUMENTS

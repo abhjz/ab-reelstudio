@@ -9,7 +9,7 @@ Work folder: `./ab-reelstudio-runs/<YYYY-MM-DD-slug>/` with `scripts/`, `source/
 
 ## 0. Profile
 Read `.ab-reelstudio/profile.json`. Missing or no accounts connected → run `reel-setup` first, then continue.
-Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `checkpoint` (default true), `teaser` (default false), `voice.method` (`own|tts|none`), `generators`, `rules[]`, `accounts[]`.
+Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `theme` (optional, default none; see `visual-themes`), `checkpoint` (default true), `teaser` (default false), `voice.method` (`own|tts|none`), `generators`, `rules[]`, `accounts[]`.
 
 ## 1. Detect the input (the script is optional)
 
@@ -21,7 +21,7 @@ Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `chec
 | **Folder of clips/images** | `--from <folder>`, or a path that is a directory | **D** |
 | **Quran recitation** | `--quran <surah[:from-to]>` | **E** |
 
-If it is ambiguous, ask once with AskUserQuestion. Flags override detection: `--script`, `--from`, `--quran`, `--reciter`, `--style`, `--count`, `--account`, `--voice own|tts|none`, `--teaser`, `--ai`, `--no-checkpoint`.
+If it is ambiguous, ask once with AskUserQuestion. Flags override detection: `--script`, `--from`, `--quran`, `--reciter`, `--style`, `--theme gta6|underwater` (opt-in visual theme, see `visual-themes`), `--count`, `--account`, `--voice own|tts|none`, `--teaser`, `--ai`, `--no-checkpoint`.
 Resolve topic/style/count/account from args + profile; ask only for what is missing.
 
 ## 2. Paths

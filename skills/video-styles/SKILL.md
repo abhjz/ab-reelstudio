@@ -35,6 +35,9 @@ Copy a template into the run folder before editing it; never edit the files insi
 - User footage given → `footage-cut`
 - Series of N videos → rotate through enabled styles, never the same style twice in a row.
 
+## Visual themes (opt-in, suggest only)
+Two themes change the LOOK of any style above: `gta6` (GTA6 Sunset, cinematic coastal city at sunset) and `underwater` (Underwater Sunken City). Details in the `visual-themes` skill. You may suggest them; apply one only when the user asks (`--theme gta6|underwater`, plain words, or profile `theme`). A theme carries its own palette and replaces the book palette while active.
+
 ## Colors
 Colors follow the `palette-603010` skill (60% base, 30% support, 10% accent). Use the profile `palette` if set; otherwise start from these and adjust to the topic:
 

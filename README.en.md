@@ -6,6 +6,7 @@
 
 Sonnet writes the script, Opus builds the video with the video skills you have installed, you approve, then it is scheduled to TikTok, Instagram, YouTube and more through Zernio. **Nothing is posted without your approval.**
 
+> 🌆 **New in 0.6.0: two opt-in [visual themes](#-visual-themes-gta6-sunset-and-underwater-sunken-city-opt-in)** (GTA6 Sunset, Underwater Sunken City).
 > 🎨 **New in 0.5.0: [color palettes](#-colors-603010-palettes-new-in-050).** Nine tested 60/30/10 palettes + a contrast checker, so your captions, hook cards and graphics always look good and stay readable.
 
 🇸🇦 [النسخة العربية](README.md) · Free · MIT · Any topic: coffee, science, Quran, FPV, anything
@@ -201,6 +202,7 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 | 🛠️ Skill | `video-styles` | the style catalog and when to pick each |
 | 🛠️ Skill | `install-styles` | checks and installs video skills from their sources |
 | 🛠️ Skill | `ai-generators` | Google Flow / Nano Banana / AI Studio / Higgsfield |
+| 🛠️ Skill | `visual-themes` | two opt-in looks: GTA6 Sunset and Underwater Sunken City (`--theme`) |
 | 🛠️ Skill | `palette-603010` | 9 tested 60/30/10 color palettes + contrast checker for captions and graphics |
 | 🛠️ Skill | `review-gallery` | review page: approve / change / reject |
 | 🛠️ Skill | `schedule-posts` | uploads, validates, schedules on Zernio |
@@ -250,6 +252,22 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 - **Neon accents** only on dark bases; on white or beige they wash out.
 - Don't spread the accent: if it appears everywhere, nothing is the focal point.
 - Contrast numbers: **4.5 or more** = body text OK · **3 to 4.5** = big bold headlines only · **under 3** = shapes and glows only, never text. Check any pair yourself: `python3 skills/palette-603010/scripts/contrast.py "#FFFFFF" "#062C30"`.
+
+## 🌆 Visual themes: GTA6 Sunset and Underwater Sunken City (opt-in)
+
+A **theme** is a *look* (colors, type, light, motion feel) that sits on top of whichever video style you use (HyperFrames, Remotion...). Two themes are included, and both are **opt-in**: the plugin may *suggest* them, but never applies one (or renders a sample) unless you ask.
+
+| Theme | Flag | Look | Main colors |
+|---|---|---|---|
+| **GTA6 Sunset** | `--theme gta6` | Cinematic coastal city at sunset. Subject in the lower half, open sky for the headline, one palm silhouette, one neon Art Deco building. Motion: calm establishing shot, push to the subject, foreground crossing, accelerate, payoff, clean dark end card. | peach `#FFB58E` · coral `#FF7F8D` · electric pink `#F044B5` · violet `#694A9A` · indigo `#211C38` · ivory text `#FFF3E8` |
+| **Underwater Sunken City** | `--theme underwater` | A drowned city seen from below the surface. Subject on a mossy ledge or the seabed, light shafts from above, ruins fading into blue haze, bioluminescent accents. Motion: slow and weightless, gentle descent, drifting particles, rippling caustics. | abyss `#04162B` · teal `#0B4F6C` · lagoon `#1A8FA8` · shimmer `#8FE3F0` · aqua text `#E8FBFF` · cyan accent `#3FE0E8` |
+
+**How to use:** `/reel specialty coffee --theme gta6` or just say "make it Underwater Sunken City". You can also set a default theme in `/reel-setup` (default: none).
+
+- **Your product and brand stay exact.** Only the world around them changes; logos and product colors are never recolored. With your own footage, the theme only styles captions, hook card, overlays and the end card.
+- **Own palette.** A theme brings its own colors and replaces the 60/30/10 palette while it is active. Captions are still contrast-checked.
+- **Original art only:** no game logos, characters, music or copied shots. These are personal looks inspired by a cinematic style, not official guides of any game or company.
+- Details live in the `visual-themes` skill.
 
 ## 🎨 Styles and third-party skills
 

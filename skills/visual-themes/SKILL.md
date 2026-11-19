@@ -43,6 +43,8 @@ Sky gradient: #694A9A, #B25FD5, #F044B5, #FF7F8D, #FFCF7D. Balance about 55% vio
 
 **Motion arc:** establish place, reveal subject, quick varied details, payoff, clean dark end card. Calm place-setting open, push or track to the subject, a foreground crossing for depth, accelerate, payoff. Restrained glow, parallax and reflections; no constant glitch. Warm highlights, violet shadows, keep skin and product color accurate. Mix aerial/skyline with low street angles and close details; let early shots breathe, then cut faster.
 
+**Layout rule:** keep palms and tall buildings below the headline/caption zone (no fronds over the title; keep palms about a third of the frame height) and keep sign text unobstructed.
+
 **Look:** illustrated key art by default (semi-realistic painted, clean dark edge accents, orange rim light, a few believable aqua/pink neon reflections). Alternate: cinematic street realism (low camera, sun glare). No weapons, police or crime imagery unless the brief asks.
 
 **Scene prompt (for generated backgrounds; composite the real product afterwards):**
@@ -66,7 +68,7 @@ Sky gradient: #694A9A, #B25FD5, #F044B5, #FF7F8D, #FFCF7D. Balance about 55% vio
 
 **Motion notes:** slow, weightless. Open with light shafts and haze, a slow push-in or gentle descent toward the subject, parallax between coral/ruins/far city, caustics rippling in a seamless loop, particles drifting upward, small bioluminescent pulses on the beat of the cut. Keep fish and creatures small so they don't compete with the hero. No shake.
 
-**Quality check:** product and logo stay sharp and true in color; keep the blue cast off the product itself; don't bury text in particles; no copied film or game art.
+**Quality check:** product and logo stay sharp and true in color; keep the blue cast off the product itself; don't put the bright surface shimmer #8FE3F0 behind the headline or captions (pale text fails contrast): start the text zone at lagoon #1A8FA8 or darker and keep the shimmer to a thin top line and light rays; draw ruins with arches, broken columns and domes so they read as a sunken city, not a modern skyline; don't bury text in particles; no copied film or game art.
 
 ## Applying a theme
 1. Confirm the user asked for it (flag, words, or profile `theme`). If not, stop; at most suggest it in one line.

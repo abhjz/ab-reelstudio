@@ -22,7 +22,7 @@ For each account ask what it is for, in the user's words (niche, language, style
 - Language and dialect for narration/captions.
 - Tone (educational, funny, calm, news...).
 - Target length (default 30-45s).
-- Voice method: record own voice / use an installed TTS / no voice (captions + music).
+- Voice method: record own voice / use an installed TTS / **clone my voice (local, VoiceStudio)** / no voice (captions + music). For clone: read the `voice-clone` skill, confirm it is the user's OWN voice, explain the non-commercial model licence (the user accepts it in the app), check the app, and help record and clean a 15-30 s sample. Save `voice.clone`.
 - Music: allowed or never. SFX: allowed or never.
 - Colors: brand colors for captions, hook cards and graphics (base / support / accent hex)? Or pick from the `palette-603010` book (offer 2-3 that fit the niche, hex with roles), or choose per video. Save as `palette` and `paletteMode` (`brand` | `book` | `per-video`).
 - Visual theme (optional, never assume): mention that two opt-in themes exist (GTA6 Sunset, Underwater Sunken City, see `visual-themes`) and ask whether to use one by default. Default none. Save as `theme`.
@@ -57,7 +57,7 @@ Write the JSON:
   "version": 1,
   "timezone": "Region/City",
   "language": "...", "tone": "...", "defaultLengthSec": 40,
-  "voice": {"method": "own|tts|none", "notes": ""},
+  "voice": {"method": "own|tts|clone|none", "notes": "", "clone": {"sample": "path/to/sample.wav", "language": "ar", "approved": false}},
   "rules": ["..."],
   "palette": {"base": "#062C30", "support": "#E5D4B8", "accent": "#FF4E00"}, "paletteMode": "book", "theme": null,
   "accounts": [{"label":"main","platform":"tiktok","accountId":"...","purpose":"...","slots":["13:00","18:00"]}],

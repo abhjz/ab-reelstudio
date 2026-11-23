@@ -9,7 +9,7 @@ Work folder: `./ab-reelstudio-runs/<YYYY-MM-DD-slug>/` with `scripts/`, `source/
 
 ## 0. Profile
 Read `.ab-reelstudio/profile.json`. Missing or no accounts connected → run `reel-setup` first, then continue.
-Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `theme` (optional, default none; see `visual-themes`), `checkpoint` (default true), `teaser` (default false), `voice.method` (`own|tts|none`), `generators`, `rules[]`, `accounts[]`.
+Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `theme` (optional, default none; see `visual-themes`), `checkpoint` (default true), `teaser` (default false), `voice.method` (`own|tts|clone|none`), `generators`, `rules[]`, `accounts[]`.
 
 ## 1. Detect the input (the script is optional)
 
@@ -21,7 +21,7 @@ Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `them
 | **Folder of clips/images** | `--from <folder>`, or a path that is a directory | **D** |
 | **Quran recitation** | `--quran <surah[:from-to]>` | **E** |
 
-If it is ambiguous, ask once with AskUserQuestion. Flags override detection: `--script`, `--from`, `--quran`, `--reciter`, `--style`, `--theme gta6|underwater` (opt-in visual theme, see `visual-themes`), `--count`, `--account`, `--voice own|tts|none`, `--teaser`, `--ai`, `--no-checkpoint`.
+If it is ambiguous, ask once with AskUserQuestion. Flags override detection: `--script`, `--from`, `--quran`, `--reciter`, `--style`, `--theme gta6|underwater` (opt-in visual theme, see `visual-themes`), `--count`, `--account`, `--voice own|tts|clone|none`, `--teaser`, `--ai`, `--no-checkpoint`.
 Resolve topic/style/count/account from args + profile; ask only for what is missing.
 
 ## 2. Paths
@@ -51,6 +51,7 @@ Run the `quran-reels` skill (needs the Tarteel connector). Text and audio come f
 
 ## 3. Voice (paths A, B, D)
 - `own`: ask the user to record or provide the audio; trim and time it to words.
+- `clone`: narration in the user's own cloned voice, generated locally with VoiceStudio (see `voice-clone`; needs the app running, licences accepted by the user, a cleaned sample, and the user's approval of the first result before scheduling).
 - `tts`: `video-producer` generates narration in the profile language/dialect (installed TTS, or AI Studio through the user's Chrome per `ai-generators`).
 - `none`: captions and music only (unless rules say no music).
 

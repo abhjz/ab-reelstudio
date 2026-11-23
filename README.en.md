@@ -6,6 +6,7 @@
 
 Sonnet writes the script, Opus builds the video with the video skills you have installed, you approve, then it is scheduled to TikTok, Instagram, YouTube and more through Zernio. **Nothing is posted without your approval.**
 
+> 🎙️ **New in 0.7.0: [voice clone](#️-voice-clone-your-own-voice-opt-in).** Narrate reels in your own voice, generated locally and free with VoiceStudio.
 > 🌆 **New in 0.6.0: two opt-in [visual themes](#-visual-themes-gta6-sunset-and-underwater-sunken-city-opt-in)** (GTA6 Sunset, Underwater Sunken City).
 > 🎨 **New in 0.5.0: [color palettes](#-colors-603010-palettes-new-in-050).** Nine tested 60/30/10 palettes + a contrast checker, so your captions, hook cards and graphics always look good and stay readable.
 
@@ -143,7 +144,7 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 | **A folder of clips** | `/reel --from ./my-clips` | **No script**: cuts to the beat, vertical |
 | **Quran recitation** | `/reel --quran 93:1-11 --reciter <name>` | Text and audio from the **Tarteel** connector, verse by verse, **no music or effects** |
 
-**Options for any path:** `--teaser` (3 seconds of the strongest moment up front) · `--ai` (AI clips) · `--voice own|tts|none` · `--no-checkpoint` (no approval before rendering) · `--count 3`.
+**Options for any path:** `--teaser` (3 seconds of the strongest moment up front) · `--ai` (AI clips) · `--voice own|tts|clone|none` · `--no-checkpoint` (no approval before rendering) · `--count 3`.
 
 > ⚠️ **Links:** the plugin always asks "do you own this content or have permission?". If not, it stops. It never bypasses protections or paywalls.
 
@@ -165,6 +166,7 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 | **Zernio** | connection and accounts (required for scheduling) |
 | **Claude in Chrome** + **Gemini Pro** | Google Flow (Veo), Nano Banana, AI Studio voice |
 | **Higgsfield** | optional |
+| **VoiceStudio** | optional voice clone (local app) |
 | **Tarteel** | for Quran reels |
 | Local tools | ffmpeg · Node · Python · pillow · yt-dlp · Whisper |
 | Styles | HyperFrames · Remotion · Lemo-Opuscar · onetake · Clawd |
@@ -202,6 +204,7 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 | 🛠️ Skill | `video-styles` | the style catalog and when to pick each |
 | 🛠️ Skill | `install-styles` | checks and installs video skills from their sources |
 | 🛠️ Skill | `ai-generators` | Google Flow / Nano Banana / AI Studio / Higgsfield |
+| 🛠️ Skill | `voice-clone` | narration in your own cloned voice, local, via VoiceStudio (`--voice clone`) |
 | 🛠️ Skill | `visual-themes` | two opt-in looks: GTA6 Sunset and Underwater Sunken City (`--theme`) |
 | 🛠️ Skill | `palette-603010` | 9 tested 60/30/10 color palettes + contrast checker for captions and graphics |
 | 🛠️ Skill | `review-gallery` | review page: approve / change / reject |
@@ -268,6 +271,23 @@ A **theme** is a *look* (colors, type, light, motion feel) that sits on top of w
 - **Own palette.** A theme brings its own colors and replaces the 60/30/10 palette while it is active. Captions are still contrast-checked.
 - **Original art only:** no game logos, characters, music or copied shots. These are personal looks inspired by a cinematic style, not official guides of any game or company.
 - Details live in the `visual-themes` skill.
+
+## 🎙️ Voice clone: your own voice (opt-in)
+
+Want every reel narrated **in your voice** without recording each one? Use **voice clone**. It runs **locally** with [VoiceStudio](https://voicestudio.sh/) (free, open source). Nothing is uploaded.
+
+**Set it up once**
+1. Install VoiceStudio from voicestudio.sh and open it. The first run downloads large models (about 10 GB). On macOS it may be unsigned: right-click the app, then Open.
+2. In the app's **Model Catalogue**, read and accept the model licences yourself. The plugin never accepts them for you.
+3. Run `/reel-setup`, choose **clone my voice**, and record **15 to 30 seconds** of clean speech (quiet room, no music). Claude cleans it for you.
+4. Make a reel with `--voice clone` (or set it as your default). **Listen to the first one**: nothing is scheduled with a cloned voice until you approve it.
+
+**Good to know**
+- ⚠️ **Your own voice only** (or someone's clear permission). Never clone a third party or use it to deceive.
+- ⚠️ **Licence:** the default voice model is **non-commercial (CC-BY-NC)**. Check it before monetized or client work.
+- Works best with short lines. Each line is generated one at a time and checked with Whisper, and the best take is kept.
+- Quality in your dialect varies, so test a line first. If it fails, the plugin offers AI voice or captions-only.
+- Check it any time with `/reel-doctor`. Details are in the `voice-clone` skill.
 
 ## 🎨 Styles and third-party skills
 

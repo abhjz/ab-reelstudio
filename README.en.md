@@ -49,6 +49,8 @@ Without a Zernio account the plugin can still make videos, but it **cannot sched
 | 2️⃣ | Setup: connect Zernio, accounts, styles | `/reel-setup` |
 | 3️⃣ | Make your first reel | `/reel specialty coffee` |
 
+> ⚡ **Easiest way:** paste the [one-paste setup prompt](SETUP-PROMPT.md) into Claude Code. It does all 3 steps with you and ends with a test run.
+
 ## 1️⃣ Install: once, about a minute
 
 **You need Claude Code installed.** Open your terminal (**Terminal** on Mac, **PowerShell** on Windows) and run:

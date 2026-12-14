@@ -6,6 +6,7 @@
 
 Sonnet writes the script, Opus builds the video with the video skills you have installed, you approve, then it is scheduled to TikTok, Instagram, YouTube and more through Zernio. **Nothing is posted without your approval.**
 
+> 💥 **New in 0.8.0: [EffectCraft](#-styles-and-third-party-skills) style.** After Effects-style motion graphics (particles, explosions, glow, 3D, kinetic text) with a free, open-source engine. Use it with `--style vfx-motion`.
 > 🎙️ **New in 0.7.0: [voice clone](#️-voice-clone-your-own-voice-opt-in).** Narrate reels in your own voice, generated locally and free with VoiceStudio.
 > 🌆 **New in 0.6.0: two opt-in [visual themes](#-visual-themes-gta6-sunset-and-underwater-sunken-city-opt-in)** (GTA6 Sunset, Underwater Sunken City).
 > 🎨 **New in 0.5.0: [color palettes](#-colors-603010-palettes-new-in-050).** Nine tested 60/30/10 palettes + a contrast checker, so your captions, hook cards and graphics always look good and stay readable.
@@ -171,7 +172,7 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 | **VoiceStudio** | optional voice clone (local app) |
 | **Tarteel** | for Quran reels |
 | Local tools | ffmpeg · Node · Python · pillow · yt-dlp · Whisper |
-| Styles | HyperFrames · Remotion · Lemo-Opuscar · onetake · Clawd |
+| Styles | HyperFrames · Remotion · Lemo-Opuscar · onetake · Clawd · EffectCraft |
 | Podcast engine | `majed-video` (MIT) for cutting podcasts with Arabic captions and hooks |
 
 ## 🗣️ What you can type
@@ -302,11 +303,14 @@ Want every reel narrated **in your voice** without recording each one? Use **voi
 | 🎞️ **Cinematic film** | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by LemoLab | stories, documentary, art styles (oil, watercolor, ukiyo-e); slow and token-heavy | demo films CC BY 4.0 |
 | 🎥 **One take** | [onetake](https://github.com/feitangyuan/onetake) | teasers and launches from screenshots | **PolyForm Noncommercial: not for monetized accounts** ⛔ |
 | 🖌️ **Brush animation** | [Clawd / ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) | stories with a cartoon character | MIT |
+| 💥 **VFX motion** | [EffectCraft](https://effectcraft.org) engine ([source](https://github.com/storytold/effectcraft)) + [effectcraft-motion](https://github.com/kasfulk/effectcraft-motion-skills) skill by kasfulk | space, science, explosions, particles, 3D, kinetic text, charts; slow to render | skill MIT, engine MIT / Apache-2.0 ✅ |
 | 🎙️ **Podcast engine** | [majed-video](https://github.com/majedphotos/video-ad-editor) by majedphotos | cutting podcasts and interviews with Arabic captions and hook cards | MIT |
 | 🎬 **Cut from your footage** | any editing skill you have, or ffmpeg | podcasts, interviews, clips you own | — |
 | 🛟 **Fallback** | ffmpeg | when nothing is installed | — |
 
-**How does it choose?** Numbers/steps/explainers → motion graphics · story and mood → cinematic · your footage → cut. Force one with `/reel topic --style motion-graphics`. Choose "rotate" in setup and it changes style on every video.
+**Installing EffectCraft (two parts):** 1) get the engine from [effectcraft.org](https://effectcraft.org) and make sure `effectcraft-cli` runs in your terminal (the site can lag behind; the newest version is on the [releases page](https://github.com/storytold/effectcraft/releases)); 2) run `/reel-install-styles` and choose EffectCraft. `/reel-doctor` checks both.
+
+**How does it choose?** Numbers/steps/explainers → motion graphics · space/science/VFX → EffectCraft · story and mood → cinematic · your footage → cut. Force one with `/reel topic --style motion-graphics`. Choose "rotate" in setup and it changes style on every video.
 
 ### 🤖 AI generation tools (optional)
 

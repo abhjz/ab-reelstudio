@@ -60,7 +60,7 @@ Run the `quran-reels` skill (needs the Tarteel connector). Text and audio come f
 - `generators` enabled: producer may add a hook clip or B-roll (see `ai-generators`); skip on quota errors.
 
 ## 5. Videos
-One `video-producer` per video; independent videos may run in parallel (max 3). Use a different style per video when the user chose "rotate" or the series has more than one video.
+One `video-producer` per video; independent videos may run in parallel (max 3), except `vfx-motion` (EffectCraft), which renders one at a time. Use a different style per video when the user chose "rotate" or the series has more than one video.
 
 ## 6. Review
 Run `review-gallery`. Per video: approve / change (with note) / reject. "Change" goes back to a `video-producer` with the note. Loop until all are approved or rejected.

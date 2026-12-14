@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs third-party video skills from their official sources.
-# Usage: install-styles.sh [all|hyperframes|remotion|lemo-opuscar|onetake|clawd|source-tools|render-tools|podcast-engine|check]...
+# Usage: install-styles.sh [all|hyperframes|remotion|lemo-opuscar|onetake|clawd|effectcraft|source-tools|render-tools|podcast-engine|check]...
 # Nothing is copied from this repo: each skill comes from its own upstream, with its own licence.
 set -u
 SKILLS_DIR="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
@@ -33,6 +33,21 @@ i_clawd()       {
   warn "read $d/ANIMATION_GUIDE.md first"
 }
 
+i_effectcraft() {
+  echo "EffectCraft: effectcraft-motion skill (MIT) + EffectCraft engine (MIT / Apache-2.0)"
+  local d="$SKILLS_DIR/effectcraft-motion"
+  if [ -d "$d" ]; then ok "skill already installed"
+  else git clone --depth 1 https://github.com/kasfulk/effectcraft-motion-skills.git "$d" || { warn "skill download failed"; return 1; }; fi
+  if have ecm; then ok "ecm"
+  else
+    mkdir -p "$HOME/.local/bin" && ln -s "$d/bin/ecm" "$HOME/.local/bin/ecm" && ok "ecm linked in ~/.local/bin"
+    have ecm || warn "add ~/.local/bin to your PATH"
+  fi
+  have effectcraft-cli && ok "effectcraft-cli" || warn "engine missing: get EffectCraft from https://effectcraft.org, and put effectcraft-cli on your PATH (files: https://github.com/storytold/effectcraft/releases)"
+  have magick || have convert || warn "ImageMagick missing (brew install imagemagick)"
+  echo "  note: fonts are downloaded once with: ecm fonts --install"
+}
+
 i_render() {
   echo "Render helpers: pillow + numpy (cutouts, frame checks)"
   python3 -m pip install --user -U pillow numpy
@@ -58,7 +73,7 @@ check() {
   prereqs; echo; echo "Installed?"
   for b in yt-dlp; do have $b && ok "$b" || warn "$b not found (needed for podcast links)"; done
   python3 -c "import mlx_whisper" 2>/dev/null || python3 -c "import faster_whisper" 2>/dev/null && ok "whisper" || warn "whisper not found (needed for podcast links)"
-  for s in hyperframes remotion-best-practices lemo-opuscar onetake; do
+  for s in hyperframes remotion-best-practices lemo-opuscar onetake effectcraft-motion; do
     if { find "$HOME/.claude/plugins/cache" -maxdepth 3 2>/dev/null; ls "$SKILLS_DIR" 2>/dev/null; } | grep -qi "$s"; then ok "$s"; else warn "$s not found"; fi
   done
 }
@@ -67,10 +82,10 @@ check() {
 for t in "$@"; do
   case "$t" in
     check) check;;
-    all) prereqs; i_source; i_render; i_podcast; i_hyperframes; i_remotion; i_lemo; i_onetake; i_clawd;;
+    all) prereqs; i_source; i_render; i_podcast; i_hyperframes; i_remotion; i_lemo; i_onetake; i_clawd; i_effectcraft;;
     source-tools) i_source;; render-tools) i_render;; podcast-engine) i_podcast;;
     hyperframes) i_hyperframes;; remotion) i_remotion;; lemo-opuscar) i_lemo;;
-    onetake) i_onetake;; clawd) i_clawd;;
+    onetake) i_onetake;; clawd) i_clawd;; effectcraft) i_effectcraft;;
     *) echo "unknown: $t"; exit 2;;
   esac
 done

@@ -5,7 +5,7 @@ description: Two opt-in visual themes for reels and videos - GTA6 Sunset (cinema
 
 # Visual themes (opt-in, suggest only)
 
-A theme is a LOOK: palette, type, materials, light and motion feel. It sits on top of the render style chosen from `video-styles` (HyperFrames, Remotion, Lemo-Opuscar, templates...). The style skill still draws the video; the theme tells it what colors, light and mood to use.
+A theme is a LOOK: palette, type, materials, light and motion feel. It sits on top of the render style chosen from `video-styles` (HyperFrames, Remotion, Lemo-Opuscar, EffectCraft, templates...). The style skill still draws the video; the theme tells it what colors, light and mood to use.
 
 ## Rules
 - **Suggest, don't start.** You may name and describe these themes as options in setup, script routing or when the user asks for ideas. Never apply a theme, and never render a sample of one, until the user explicitly asks (`--theme`, or plain words like "use GTA6 Sunset") or the profile has `theme` set.

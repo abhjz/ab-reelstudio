@@ -12,7 +12,8 @@ Run `bash ${CLAUDE_PLUGIN_ROOT}/scripts/doctor.sh`. Missing items map to:
 - `ffmpeg`, `node`, `python3`, `git`: tell the user how to install for their OS (they run it).
 - `pillow/numpy`: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/install-styles.sh render-tools`
 - `yt-dlp`, whisper: `... install-styles.sh source-tools`
-- video skills: `... install-styles.sh hyperframes|remotion|lemo-opuscar|onetake|clawd`
+- video skills: `... install-styles.sh hyperframes|remotion|lemo-opuscar|onetake|clawd|effectcraft`
+- `effectcraft-cli` (optional engine): the user installs it from effectcraft.org; `ImageMagick`: the user installs it
 - podcast editing engine (majed-video): `... install-styles.sh podcast-engine`
 
 ## 2. Connections (check the tools available in this session)

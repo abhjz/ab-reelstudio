@@ -8,6 +8,7 @@
 
 كلود سونيت يكتب السكربت، وأوبس يسوي الفيديو بالسكلات اللي عندك، وانت توافق، وبعدها ينجدول على تيك توك وانستقرام ويوتيوب عن طريق Zernio. **ما ينشر شي بدون موافقتك.**
 
+> 💥 **جديد بالنسخة 0.8.0: ستايل EffectCraft.** موشن جرافيكس بأسلوب After Effects (جزيئات، انفجارات، توهج، 3D، نصوص متحركة) بمحرّك مجاني ومفتوح المصدر. استخدمه بـ `--style vfx-motion`. شوف قسم «الستايلات» تحت.
 > 🎙️ **جديد بالنسخة 0.7.0: [استنساخ الصوت](#️-استنساخ-الصوت-صوتك-انت-اختياري).** خلّ الريلات تنقال بصوتك انت، يتولّد عندك على الجهاز ومجاناً عن طريق VoiceStudio.
 > 🌆 **جديد بالنسخة 0.6.0: ثيمان بصريان اختياريان** (GTA6 Sunset وUnderwater Sunken City). شوف قسم «الثيمات البصرية» تحت.
 > 🎨 **جديد بالنسخة 0.5.0: لوحات ألوان.** تسع لوحات مجرَّبة على قاعدة 60/30/10 + فاحص تباين، عشان الكابشن والرسوم دايم تطلع حلوة وتنقرا. شوف قسم «الألوان» تحت.
@@ -175,7 +176,7 @@ claude plugin install ab-reelstudio@ab-reelstudio
 | **VoiceStudio** | استنساخ صوت اختياري (تطبيق محلي) |
 | **Tarteel** | لريلات القرآن |
 | أدوات الجهاز | ffmpeg · Node · Python · pillow · yt-dlp · Whisper |
-| الستايلات | HyperFrames · Remotion · Lemo-Opuscar · onetake · Clawd |
+| الستايلات | HyperFrames · Remotion · Lemo-Opuscar · onetake · Clawd · EffectCraft |
 | محرّك البودكاست | `majed-video` (MIT) لقص البودكاست بكابشن عربي وهوك |
 
 ## 🗣️ شنو تقدر تكتب
@@ -306,10 +307,13 @@ claude plugin install ab-reelstudio@ab-reelstudio
 | 🎞️ **فيلم سينمائي** | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) من LemoLab | قصص، وثائقي، ستايلات فنية (زيت، مائي، أوكيو-إي) — بطيء وياكل توكنز | الأفلام التجريبية CC BY 4.0 |
 | 🎥 **لقطة وحدة** | [onetake](https://github.com/feitangyuan/onetake) | تيزر وإطلاق منتج من لقطات شاشة | **PolyForm Noncommercial — مو للحسابات الربحية** ⛔ |
 | 🖌️ **رسوم متحركة بفرشاة** | [Clawd / ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) | قصص بشخصية كرتونية | MIT |
+| 💥 **مؤثرات VFX** | محرّك [EffectCraft](https://effectcraft.org) ([المصدر](https://github.com/storytold/effectcraft)) + سكل [effectcraft-motion](https://github.com/kasfulk/effectcraft-motion-skills) من kasfulk | فضاء، علوم، انفجارات، جزيئات، 3D، نصوص متحركة، رسوم بيانية — الريندر بطيء | السكل MIT، المحرّك MIT / Apache-2.0 ✅ |
 | 🎬 **قص من لقطاتك** | أي سكل مونتاج عندك أو ffmpeg | بودكاست ومقابلات ومقاطع تملك حقوقها | — |
 | 🛟 **احتياطي** | ffmpeg | لو ما فيه شي منصّب | — |
 
-**كيف يختار؟** رقم/خطوات/شرح ← موشن جرافيكس · قصة وإحساس ← فيلم سينمائي · لقطاتك ← قص. وتقدر تثبّت ستايل معين: `/reel موضوع --style motion-graphics`. وإذا اخترت «دوّر» يغيّر الستايل بكل فيديو.
+**تثبيت EffectCraft (خطوتين):** 1) نزّل المحرّك من [effectcraft.org](https://effectcraft.org) وتأكد إن `effectcraft-cli` يشتغل بالترمنال (أحدث نسخة دايم في [صفحة الإصدارات](https://github.com/storytold/effectcraft/releases)). 2) شغّل `/reel-install-styles` واختر EffectCraft. و`/reel-doctor` يفحص الاثنين.
+
+**كيف يختار؟** رقم/خطوات/شرح ← موشن جرافيكس · فضاء/علوم/مؤثرات ← EffectCraft · قصة وإحساس ← فيلم سينمائي · لقطاتك ← قص. وتقدر تثبّت ستايل معين: `/reel موضوع --style motion-graphics`. وإذا اخترت «دوّر» يغيّر الستايل بكل فيديو.
 
 ### 🤖 أدوات الذكاء الاصطناعي (اختيارية)
 

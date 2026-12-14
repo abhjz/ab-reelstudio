@@ -29,6 +29,7 @@ For each account ask what it is for, in the user's words (niche, language, style
 - Branding: watermark text or handle? Mid-video "follow" ask? End CTA wording?
 - Timezone and daily posting slots per account (for example 13:00, 18:00).
 - Checkpoint: approve script hooks / clip picks before rendering (default yes), or only the final videos?
+- Quality (topic and own-script reels): ask every time (default), always Standard (faster), or always Cinematic (EffectCraft, slow to render)? Save as `quality`: `ask` | `standard` | `cinematic`.
 - 3-second teaser of the strongest moment on clips (default no)?
 - When the input is a podcast/video link: confirm they will only use content they own or have permission to clip.
 Free-text rules go to `rules[]` verbatim (for example "no sound effects"). Rules override every default.
@@ -62,7 +63,7 @@ Write the JSON:
   "palette": {"base": "#062C30", "support": "#E5D4B8", "accent": "#FF4E00"}, "paletteMode": "book", "theme": null,
   "accounts": [{"label":"main","platform":"tiktok","accountId":"...","purpose":"...","slots":["13:00","18:00"]}],
   "generators": {"gemini": {"enabled": false, "flow": false, "nanoBanana": false, "aiStudioTts": false}, "higgsfield": {"enabled": false}},
-  "enabledStyles": ["..."], "styleMode": "rotate",
+  "enabledStyles": ["..."], "styleMode": "rotate", "quality": "ask",
   "checkpoint": true, "teaser": false, "quran": false
 }
 ```

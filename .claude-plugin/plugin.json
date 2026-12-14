@@ -1,7 +1,7 @@
 {
   "name": "ab-reelstudio",
-  "version": "0.8.0",
-  "description": "End-to-end short-video pipeline: start from a topic, your own script, a podcast link or a folder of clips (the script is optional), Opus builds the video with your installed video skills, you approve in a review gallery, then it is scheduled to TikTok/Instagram/YouTube/etc. through Zernio. Optional: your own cloned voice (local), 9 color palettes, 2 visual themes.",
+  "version": "0.9.0",
+  "description": "End-to-end short-video pipeline: start from a topic, your own script, a podcast link or a folder of clips (the script is optional), Opus builds the video with your installed video skills, you approve in a review gallery, then it is scheduled to TikTok/Instagram/YouTube/etc. through Zernio. Choose Standard or Cinematic (EffectCraft) quality. Optional: your own cloned voice (local), 9 color palettes, 2 visual themes.",
   "author": {
     "name": "Ab ReelStudio contributors"
   },

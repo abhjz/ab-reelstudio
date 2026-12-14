@@ -6,6 +6,7 @@
 
 Sonnet writes the script, Opus builds the video with the video skills you have installed, you approve, then it is scheduled to TikTok, Instagram, YouTube and more through Zernio. **Nothing is posted without your approval.**
 
+> ⚡ **New in 0.9.0: [Standard or Cinematic](#-standard-or-cinematic).** When you ask for a reel, the plugin asks once which one you want.
 > 💥 **New in 0.8.0: [EffectCraft](#-styles-and-third-party-skills) style.** After Effects-style motion graphics (particles, explosions, glow, 3D, kinetic text) with a free, open-source engine. Use it with `--style vfx-motion`.
 > 🎙️ **New in 0.7.0: [voice clone](#️-voice-clone-your-own-voice-opt-in).** Narrate reels in your own voice, generated locally and free with VoiceStudio.
 > 🌆 **New in 0.6.0: two opt-in [visual themes](#-visual-themes-gta6-sunset-and-underwater-sunken-city-opt-in)** (GTA6 Sunset, Underwater Sunken City).
@@ -147,9 +148,25 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 | **A folder of clips** | `/reel --from ./my-clips` | **No script**: cuts to the beat, vertical |
 | **Quran recitation** | `/reel --quran 93:1-11 --reciter <name>` | Text and audio from the **Tarteel** connector, verse by verse, **no music or effects** |
 
+**For a topic or your own script:** `--quality standard|cinematic`.
+
 **Options for any path:** `--teaser` (3 seconds of the strongest moment up front) · `--ai` (AI clips) · `--voice own|tts|clone|none` · `--no-checkpoint` (no approval before rendering) · `--count 3`.
 
 > ⚠️ **Links:** the plugin always asks "do you own this content or have permission?". If not, it stops. It never bypasses protections or paywalls.
+
+## ⚡ Standard or Cinematic
+
+Both export at the same 1080×1920. The difference is the look and the wait.
+
+| Option | What you get | Best for |
+|---|---|---|
+| ⚡ **Standard** | the usual animated styles, faster to render | daily reels, tips, explainers, several videos at once |
+| 💥 **Cinematic** | EffectCraft: particles, explosions, glow, 3D; 15+ minutes for a heavy 30 s reel | space, science, big hooks, your best reel of the week |
+
+- It asks **once per request**, with a recommendation for your topic. For several videos you can also pick **Mix**: the strongest one Cinematic, the rest Standard.
+- It does not ask for podcast cuts, your own clips or Quran reels, or when you already chose (`--quality` or `--style`).
+- Tired of the question? Set a default in `/reel-setup`.
+- Cinematic needs [EffectCraft installed](#-styles-and-third-party-skills). If it is missing, the plugin offers to install it or continue with Standard.
 
 ## 🎁 Ready-made templates inside the plugin
 
@@ -181,6 +198,7 @@ Everything you say stays **on your machine** (`.ab-reelstudio/profile.json`).
 |---|---|
 | A reel on a topic | `/reel causes of insomnia` |
 | Several reels | `/reel sleep myths --count 3` |
+| Cinematic VFX | `/reel black holes --quality cinematic` |
 | A specific style | `/reel gravity --style motion-graphics` |
 | For one account | `/reel coffee --account main` |
 | Surprise me | `/reel surprise me` |
@@ -310,7 +328,7 @@ Want every reel narrated **in your voice** without recording each one? Use **voi
 
 **Installing EffectCraft (two parts):** 1) get the engine from [effectcraft.org](https://effectcraft.org) and make sure `effectcraft-cli` runs in your terminal (the site can lag behind; the newest version is on the [releases page](https://github.com/storytold/effectcraft/releases)); 2) run `/reel-install-styles` and choose EffectCraft. `/reel-doctor` checks both.
 
-**How does it choose?** Numbers/steps/explainers → motion graphics · space/science/VFX → EffectCraft · story and mood → cinematic · your footage → cut. Force one with `/reel topic --style motion-graphics`. Choose "rotate" in setup and it changes style on every video.
+**How does it choose?** Numbers/steps/explainers → motion graphics · story and mood → cinematic film · Cinematic quality → EffectCraft · your footage → cut. Force one with `/reel topic --style motion-graphics`. Choose "rotate" in setup and it changes style on every video.
 
 ### 🤖 AI generation tools (optional)
 

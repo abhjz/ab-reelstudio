@@ -9,7 +9,7 @@ Work folder: `./ab-reelstudio-runs/<YYYY-MM-DD-slug>/` with `scripts/`, `source/
 
 ## 0. Profile
 Read `.ab-reelstudio/profile.json`. Missing or no accounts connected → run `reel-setup` first, then continue.
-Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `theme` (optional, default none; see `visual-themes`), `checkpoint` (default true), `teaser` (default false), `voice.method` (`own|tts|clone|none`), `generators`, `rules[]`, `accounts[]`.
+Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `theme` (optional, default none; see `visual-themes`), `quality` (`ask|standard|cinematic`, default `ask`), `checkpoint` (default true), `teaser` (default false), `voice.method` (`own|tts|clone|none`), `generators`, `rules[]`, `accounts[]`.
 
 ## 1. Detect the input (the script is optional)
 
@@ -21,8 +21,31 @@ Relevant fields: `palette` + `paletteMode` (colors, see `palette-603010`), `them
 | **Folder of clips/images** | `--from <folder>`, or a path that is a directory | **D** |
 | **Quran recitation** | `--quran <surah[:from-to]>` | **E** |
 
-If it is ambiguous, ask once with AskUserQuestion. Flags override detection: `--script`, `--from`, `--quran`, `--reciter`, `--style`, `--theme gta6|underwater` (opt-in visual theme, see `visual-themes`), `--count`, `--account`, `--voice own|tts|clone|none`, `--teaser`, `--ai`, `--no-checkpoint`.
+If it is ambiguous, ask once with AskUserQuestion. Flags override detection: `--script`, `--from`, `--quran`, `--reciter`, `--quality standard|cinematic`, `--style`, `--theme gta6|underwater` (opt-in visual theme, see `visual-themes`), `--count`, `--account`, `--voice own|tts|clone|none`, `--teaser`, `--ai`, `--no-checkpoint`.
 Resolve topic/style/count/account from args + profile; ask only for what is missing.
+
+## 1b. Quality: Standard or Cinematic (paths A and B only)
+Decide this before writing the script. Paths C, D and E never ask; if `--quality` is given there, ignore it and say so.
+
+| Option shown to the user | What it means |
+|---|---|
+| **Standard** | The usual animated styles (any style except `vfx-motion`). Faster to render. |
+| **Cinematic** | `vfx-motion` (EffectCraft): particles, explosions, glow, 3D. Slow: 15+ minutes for a heavy 30 s reel, one video at a time. This is not the `cinematic-film` style. |
+
+Take the first that applies, and do not ask when one of these decides it:
+1. `--style <name>`: use that style (`vfx-motion` = Cinematic, anything else = Standard). It beats `--quality`.
+2. `--quality`, or the user's plain words ("cinematic", "high quality", "use EffectCraft" = Cinematic; "standard", "normal", "quick" = Standard).
+3. Profile `quality` set to `standard` or `cinematic`, or `styleMode: fixed:<name>` (read `<name>` as in rule 1).
+4. Nobody to answer (scheduled or unattended run): Standard.
+
+Otherwise ask ONCE per request, never per video, with AskUserQuestion. Say that both export at 1080x1920 and the difference is the look and the render time. Put the recommended option first:
+- Space, science, energy, VFX-heavy topic, single video → recommend Cinematic.
+- Everything else (tips, steps, numbers, stories) → recommend Standard.
+- More than one video → recommend Standard, and add a third option, **Mix**: the strongest one Cinematic, the rest Standard.
+
+Cinematic needs the `effectcraft-motion` skill and `effectcraft-cli`. If either is missing, say so and offer: install it (`install-styles` skill) or continue with Standard. Never switch silently; in an unattended run, continue with Standard and report it.
+
+Then pick the style: Cinematic → `vfx-motion`; Standard → `video-styles` as usual, leaving out `vfx-motion`. Record the choice and pass the style to the `video-producer`.
 
 ## 2. Paths
 

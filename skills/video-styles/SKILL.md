@@ -31,7 +31,7 @@ Copy a template into the run folder before editing it; never edit the files insi
 
 ## Choosing a style (when mode is ask/rotate/auto)
 - Numbers, steps, tutorials, product → `motion-graphics`
-- Space, science, energy, VFX-heavy topics → `vfx-motion`
+- `vfx-motion` is used only when the quality is Cinematic or the user named it (see `reel-pipeline`, Quality). Leave it out of every automatic pick and rotation below.
 - Story / emotional / art direction → `cinematic-film`
 - Abstract concept or history → `style-episode` or AI footage (see `ai-generators`)
 - User footage given → `footage-cut`
